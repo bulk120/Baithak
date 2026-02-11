@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Baithak Restaurant | Authentic Dining Experience</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary-color: #8B0000;
+            --secondary-color: #D4AF37;
+            --accent-color: #2E8B57;
+            --light-color: #FFF8DC;
+            --dark-color: #333333;
+        }
+
+        body {
+            background-color: #f9f9f9;
+            color: var(--dark-color);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .logo h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--secondary-color);
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        .logo i {
+            font-size: 2.2rem;
+            color: var(--secondary-color);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 25px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            padding: 8px 12px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+
+        nav ul li a:hover, nav ul li a.active {
+            background-color: var(--secondary-color);
+            color: var(--primary-color);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.8rem;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 120px 0;
+            text-align: center;
+        }
+
+        .hero h2 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            color: var(--secondary-color);
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: var(--secondary-color);
+            color: var(--primary-color);
+            padding: 15px 40px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            border: 2px solid var(--secondary-color);
+            cursor: pointer;
+        }
+
+        .cta-button:hover {
+            background-color: transparent;
+            color: var(--secondary-color);
+        }
+
+        /* Main Content */
+        .page-content {
+            padding: 80px 0;
+            min-height: 60vh;
+            flex: 1;
+        }
+
+        .page-title {
+            text-align: center;
+            margin-bottom: 50px;
+            color: var(--primary-color);
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .page-title:after {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 4px;
+            background-color: var(--secondary-color);
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .content-box {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            padding: 40px;
+            margin-bottom: 40px;
+        }
+
+        .content-box h3 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--light-color);
+        }
+
+        .content-box p {
+            margin-bottom: 15px;
+        }
+
+        .content-box ul, .content-box ol {
+            margin-left: 20px;
+            margin-bottom: 20px;
+        }
+
+        .content-box li {
+            margin-bottom: 8px;
+        }
+
+        /* Contact Page */
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .contact-info {
+            background-color: var(--light-color);
+            padding: 30px;
+            border-radius: 10px;
+            border-left: 5px solid var(--secondary-color);
+        }
+
+        .contact-info h3 {
+            color: var(--primary-color);
+            margin-bottom: 25px;
+        }
+
+        .contact-detail {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+
+        .contact-detail i {
+            background-color: var(--primary-color);
+            color: white;
+            width: 50px;
+            height: 50px;
+            min-width: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-size: 1.2rem;
+        }
+
+        .contact-detail h4 {
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 60px 0 20px;
+            margin-top: auto;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-logo h2 {
+            color: var(--secondary-color);
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+        }
+
+        .footer-logo p {
+            color: #ccc;
+        }
+
+        .footer-links h3, .footer-hours h3 {
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links ul li a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links ul li a:hover {
+            color: var(--secondary-color);
+        }
+
+        .footer-hours p {
+            margin-bottom: 10px;
+            color: #ccc;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #444;
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        /* Form Styles */
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            margin-bottom: 20px;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.2);
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero h2 {
+                font-size: 2.8rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            nav ul {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 80px);
+                background-color: var(--primary-color);
+                flex-direction: column;
+                align-items: center;
+                padding-top: 40px;
+                transition: left 0.5s ease;
+                z-index: 999;
+            }
+
+            nav ul.active {
+                left: 0;
+            }
+
+            nav ul li {
+                margin: 15px 0;
+            }
+
+            nav ul li a {
+                font-size: 1.3rem;
+            }
+
+            .hero {
+                padding: 80px 0;
+            }
+
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero h2 {
+                font-size: 1.8rem;
+            }
+
+            .content-box {
+                padding: 25px;
+            }
+
+            .page-title {
+                font-size: 1.8rem;
+            }
+            
+            .contact-detail {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .contact-detail i {
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container header-container">
+            <a href="#home" class="logo" id="homeLink">
+                <i class="fas fa-utensils"></i>
+                <h1>Baithak</h1>
+            </a>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <nav>
+                <ul id="navMenu">
+                    <li><a href="#home" class="active">Home</a></li>
+                    <li><a href="#privacy-policy">Privacy Policy</a></li>
+                    <li><a href="#terms">Terms & Conditions</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section (Home) -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h2>Welcome to Baithak Restaurant</h2>
+            <p>Experience authentic flavors in a warm and inviting atmosphere. Our chefs craft each dish with passion, using the finest ingredients to bring you a memorable dining experience.</p>
+            <a href="#contact" class="cta-button">Reserve a Table</a>
+        </div>
+    </section>
+
+    <!-- Main Content Area -->
+    <main class="container">
+        <!-- Home Page Content -->
+        <div class="page-content" id="home-content">
+            <div class="content-box">
+                <h3>About Baithak Restaurant</h3>
+                <p>Baithak Restaurant is a premier dining destination that brings together traditional culinary artistry with contemporary ambiance. Our name "Baithak" translates to "a place for sitting together," which reflects our philosophy of creating a welcoming space where people can gather, share meals, and create memories.</p>
+                <p>Our menu features a carefully curated selection of dishes that celebrate both local flavors and international cuisine, all prepared with the highest quality ingredients and attention to detail.</p>
+                
+                <h3 style="margin-top: 30px;">Our Mission</h3>
+                <p>To provide exceptional dining experiences through authentic flavors, warm hospitality, and a welcoming atmosphere that feels like home.</p>
+            </div>
+            
+            <div class="content-box">
+                <h3>Our Specialties</h3>
+                <ul>
+                    <li>Traditional recipes passed down through generations</li>
+                    <li>Fresh, locally sourced ingredients</li>
+                    <li>Seasonal menu offerings</li>
+                    <li>Extensive wine and beverage selection</li>
+                    <li>Private dining options for special occasions</li>
+                    <li>Catering services for events</li>
+                    <li>Daily chef's specials</li>
+                </ul>
+            </div>
+            
+            <div class="content-box">
+                <h3>Visit Us Today</h3>
+                <p>Located in the heart of Alwar, Baithak Restaurant welcomes you to experience culinary excellence. Whether you're celebrating a special occasion, having a business lunch, or enjoying a family dinner, we promise an unforgettable dining experience.</p>
+                <p><strong>Opening Hours:</strong> Monday - Sunday, 11:00 AM - 11:00 PM</p>
+                <p><strong>Contact:</strong> 9035189459 | Baithakalwar@gmail.com</p>
+            </div>
+        </div>
+
+        <!-- Privacy Policy Page -->
+        <div class="page-content" id="privacy-policy-content" style="display: none;">
+            <h2 class="page-title">Privacy Policy</h2>
+            
+            <div class="content-box">
+                <p><strong>Last Updated:</strong> January 2024</p>
+                <p>At Baithak Restaurant, we are committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website or use our services.</p>
+            </div>
+            
+            <div class="content-box">
+                <h3>Information We Collect</h3>
+                <p>We collect information that you provide directly to us, such as when you:</p>
+                <ul>
+                    <li>Make a reservation</li>
+                    <li>Sign up for our newsletter</li>
+                    <li>Contact us through our website or phone</li>
+                    <li>Participate in promotions or surveys</li>
+                </ul>
+                <p>This may include your name, email address, phone number, and any other information you choose to provide.</p>
+            </div>
+            
+            <div class="content-box">
+                <h3>How We Use Your Information</h3>
+                <p>We use the information we collect to:</p>
+                <ul>
+                    <li>Process and manage your reservations</li>
+                    <li>Respond to your inquiries and provide customer support</li>
+                    <li>Send you promotional communications, if you've opted in</li>
+                    <li>Improve our services and website</li>
+                    <li>Comply with legal obligations</li>
+                </ul>
+            </div>
+            
+            <div class="content-box">
+                <h3>Information Sharing</h3>
+                <p>We do not sell, trade, or otherwise transfer your personally identifiable information to outside parties except as described in this policy. This does not include trusted third parties who assist us in operating our website, conducting our business, or servicing you, so long as those parties agree to keep this information confidential.</p>
+            </div>
+            
+            <div class="content-box">
+                <h3>Data Security</h3>
+                <p>We implement appropriate technical and organizational security measures to protect your personal information against accidental or unlawful destruction, loss, alteration, unauthorized disclosure, or access.</p>
+            </div>
+            
+            <div class="content-box">
+                <h3>Your Rights</h3>
+                <p>You have the right to:</p>
+                <ul>
+                    <li>Access the personal information we hold about you</li>
+                    <li>Request correction of inaccurate information</li>
+                    <li>Request deletion of your personal information</li>
+                    <li>Opt-out of marketing communications</li>
+                </ul>
+            </div>
+            
+            <div class="content-box">
+                <h3>Contact Us</h3>
+                <p>If you have any questions about this Privacy Policy, please contact us at:</p>
+                <p><strong>Email:</strong> Baithakalwar@gmail.com<br>
+                <strong>Phone:</strong> 9035189459<br>
+                <strong>Address:</strong> Baithak Restaurant, Alwar, Rajasthan</p>
+            </div>
+        </div>
+
+        <!-- Terms & Conditions Page -->
+        <div class="page-content" id="terms-content" style="display: none;">
+            <h2 class="page-title">Terms & Conditions</h2>
+            
+            <div class="content-box">
+                <p><strong>Last Updated:</strong> January 2024</p>
+                <p>Welcome to Baithak Restaurant. By accessing our website, making reservations, or dining at our restaurant, you agree to comply with and be bound by the following terms and conditions.</p>
+            </div>
+            
+            <div class="content-box">
+                <h3>Reservations</h3>
+                <p>Reservations are subject to availability. We recommend booking in advance, especially for weekends and holidays. For large parties (8+ guests), please contact us directly at 9035189459.</p>
+                <p>We hold reservations for 15 minutes past the scheduled time. After this period, your table may be released to other guests.</p>
+            </div>
+            
+            <div class="content-box">
+                <h3>Cancellation Policy</h3>
+                <p>For regular reservations, we kindly ask for at least 2 hours notice for cancellations or changes. For special events or large group bookings, a 24-hour cancellation notice is required.</p>
+                <p>Failure to provide adequate notice may result in a cancellation fee equivalent to the cost of one meal per person.</p>
+            </div>
+            
+            <div class="content-box">
+                <h3>Dining Policy</h3>
+                <ul>
+                    <li>Outside food and beverages are not permitted</li>
+                    <li>We accommodate dietary restrictions when possible with advance notice</li>
+                    <li>Proper attire is required; we maintain a smart casual dress code</li>
+                    <li>Children are welcome but must be supervised at all times</li>
+                    <li>Smoking is prohibited inside the restaurant</li>
+                    <li>Pets are not allowed except for service animals</li>
+                </ul>
+            </div>
+            
+            <div class="content-box">
+                <h3>Payment</h3>
+                <p>We accept all major credit cards, debit cards, and cash. For parties of 6 or more, a 15% gratuity may be added to the bill. Prices are subject to change without notice and may vary for special events or holidays.</p>
+            </div>
+            
+            <div class="content-box">
+                <h3>Liability</h3>
+                <p>Baithak Restaurant is not responsible for lost or stolen items. While we take every precaution to ensure food safety, we cannot accept liability for any food allergies or reactions. Customers with severe allergies should inform our staff before ordering.</p>
+            </div>
+            
+            <div class="content-box">
+                <h3>Website Usage</h3>
+                <p>The content of this website is for general information purposes only. We reserve the right to modify or discontinue any aspect of the website at any time.</p>
+            </div>
+        </div>
+
+        <!-- Contact Page -->
+        <div class="page-content" id="contact-content" style="display: none;">
+            <h2 class="page-title">Contact Us</h2>
+            
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3>Get in Touch</h3>
+                    
+                    <div class="contact-detail">
+                        <i class="fas fa-phone-alt"></i>
+                        <div>
+                            <h4>Phone Number</h4>
+                            <p>9035189459</p>
+                            <p>Call us for reservations, inquiries, or catering services</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-detail">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4>Email Address</h4>
+                            <p>Baithakalwar@gmail.com</p>
+                            <p>For general inquiries, feedback, or partnership opportunities</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-detail">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h4>Location</h4>
+                            <p>Alwar, Rajasthan</p>
+                            <p>Visit us for an unforgettable dining experience in the heart of Alwar</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-detail">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <h4>Opening Hours</h4>
+                            <p><strong>Monday - Sunday:</strong> 11:00 AM - 11:00 PM</p>
+                            <p><strong>Last Order:</strong> 10:30 PM</p>
+                            <p><strong>Special Hours:</strong> Open on all public holidays</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-detail">
+                        <i class="fas fa-concierge-bell"></i>
+                        <div>
+                            <h4>Additional Services</h4>
+                            <p>Catering for events</p>
+                            <p>Private dining rooms available</p>
+                            <p>Special occasion celebrations</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="content-box">
+                    <h3>Send Us a Message</h3>
+                    <p>Have questions about our menu, want to book a private event, or just want to say hello? We'd love to hear from you! Fill out the form below and we'll get back to you within 24 hours.</p>
+                    
+                    <form id="contactForm" style="margin-top: 30px;">
+                        <div>
+                            <label for="name">Your Name *</label>
+                            <input type="text" id="name" required>
+                        </div>
+                        
+                        <div>
+                            <label for="email">Your Email *</label>
+                            <input type="email" id="email" required>
+                        </div>
+                        
+                        <div>
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone">
+                        </div>
+                        
+                        <div>
+                            <label for="subject">Subject</label>
+                            <input type="text" id="subject">
+                        </div>
+                        
+                        <div>
+                            <label for="message">Your Message *</label>
+                            <textarea id="message" rows="5" required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="cta-button">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-logo">
+                    <h2>Baithak</h2>
+                    <p>Authentic flavors, warm ambiance, and memorable dining experiences since 2010. Join us for a culinary journey you won't forget.</p>
+                </div>
+                
+                <div class="footer-links">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#privacy-policy">Privacy Policy</a></li>
+                        <li><a href="#terms">Terms & Conditions</a></li>
+                        <li><a href="#contact">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-hours">
+                    <h3>Opening Hours</h3>
+                    <p><strong>Monday - Sunday</strong></p>
+                    <p>11:00 AM - 11:00 PM</p>
+                    <p>Last orders at 10:30 PM</p>
+                    <p>Open on all public holidays</p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; <span id="currentYear"></span> Baithak Restaurant. All rights reserved.</p>
+                <p>Designed with passion for great food and hospitality | Baithakalwar@gmail.com | 9035189459</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Set current year in copyright
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+        
+        // Mobile menu functionality
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navMenu = document.getElementById('navMenu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            mobileMenuBtn.innerHTML = navMenu.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+        
+        // Home link functionality
+        document.getElementById('homeLink').addEventListener('click', (e) => {
+            e.preventDefault();
+            showPage('home');
+        });
+        
+        // Navigation between pages
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const targetId = link.getAttribute('href').substring(1);
+                showPage(targetId);
+                
+                // Close mobile menu if open
+                navMenu.classList.remove('active');
+                mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+        
+        // Function to show selected page
+        function showPage(pageId) {
+            // Hide all page contents
+            document.querySelectorAll('.page-content').forEach(page => {
+                page.style.display = 'none';
+            });
+            
+            // Show the selected page
+            let contentId;
+            switch(pageId) {
+                case 'home':
+                    contentId = 'home-content';
+                    break;
+                case 'privacy-policy':
+                    contentId = 'privacy-policy-content';
+                    break;
+                case 'terms':
+                    contentId = 'terms-content';
+                    break;
+                case 'contact':
+                    contentId = 'contact-content';
+                    break;
+                default:
+                    contentId = 'home-content';
+            }
+            
+            document.getElementById(contentId).style.display = 'block';
+            
+            // Update active nav link
+            document.querySelectorAll('nav a').forEach(navLink => {
+                navLink.classList.remove('active');
+                if(navLink.getAttribute('href') === '#' + pageId) {
+                    navLink.classList.add('active');
+                }
+            });
+            
+            // Scroll to top of page content
+            window.scrollTo({
+                top: document.querySelector('.hero').offsetHeight,
+                behavior: 'smooth'
+            });
+        }
+        
+        // Contact form submission
+        document.getElementById('contactForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Get form values
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const subject = document.getElementById('subject').value;
+            const message = document.getElementById('message').value;
+            
+            // Simple validation
+            if(!name || !email || !message) {
+                alert('Please fill in all required fields (Name, Email, Message).');
+                return;
+            }
+            
+            // Show success message
+            alert(`Thank you, ${name}! Your message has been received. We'll contact you at ${email} or ${phone || 'your provided contact'} within 24 hours.`);
+            
+            // Reset form
+            document.getElementById('contactForm').reset();
+            
+            // In a real application, you would send this data to a server
+            // Example: 
+            // fetch('/api/contact', {
+            //     method: 'POST',
+            //     headers: {'Content-Type': 'application/json'},
+            //     body: JSON.stringify({name, email, phone, subject, message})
+            // })
+        });
+        
+        // Initialize with home page showing
+        showPage('home');
+        
+        // Handle page refresh - show correct page based on hash
+        window.addEventListener('load', () => {
+            const hash = window.location.hash.substring(1);
+            if (hash && ['home', 'privacy-policy', 'terms', 'contact'].includes(hash)) {
+                showPage(hash);
+            }
+        });
+        
+        // Update URL hash when navigating
+        document.querySelectorAll('nav a, #homeLink').forEach(link => {
+            link.addEventListener('click', function(e) {
+                const hash = this.getAttribute('href');
+                if(hash && hash.startsWith('#')) {
+                    window.location.hash = hash;
+                }
+            });
+        });
+    </script>
+</body>
+</html>
